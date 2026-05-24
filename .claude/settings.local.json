@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"$HOME/.local/bin:$PATH\")",
+      "Bash(pnpm exec *)",
+      "Bash(rm -f /Users/ivan/coding/predict_ci/data/*.db* 2>&1 *)",
+      "Bash(export PATH=\"$HOME/.local/bin:$PATH\" && rm -rf /Users/ivan/coding/predict_ci/.next /Users/ivan/coding/predict_ci/data/*.db* && pnpm exec next build 2>&1 | tail -25)",
+      "Bash(curl -s -b /tmp/predicti-e2e-cookies.txt http://127.0.0.1:3100/home)",
+      "Bash(python3 -c 'import sys,re; print\\(\"\\\\n\".join\\(re.findall\\(r\">\\\\d+%<\", sys.stdin.read\\(\\)\\)\\)\\)')",
+      "Bash(docker compose *)"
+    ]
+  }
+}

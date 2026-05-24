@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# build output
+.next/
+out/
+build/
+dist/
+
+# runtime data (SQLite lives here)
+data/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env
+.env
+.env*.local
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# misc
+*.tsbuildinfo
+next-env.d.ts.bak

@@ -1,0 +1,28 @@
+services:
+  predicti-ci:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=/app/data/predicti.db
+      - NODE_ENV=production
+    restart: unless-stopped
+
+  predicti-ci-dev:
+    build:
+      context: .
+      target: deps
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=/app/data/predicti.db
+      - NODE_ENV=development
+    command: pnpm dev
+    profiles:
+      - dev
